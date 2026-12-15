@@ -1,0 +1,575 @@
+{
+  "name": "Lead Registration and Appointment Booking",
+  "nodes": [
+    {
+      "parameters": {
+        "formId": "6DdGPY"
+      },
+      "type": "n8n-nodes-tallyforms.tallyTrigger",
+      "typeVersion": 2,
+      "position": [
+        16,
+        -304
+      ],
+      "id": "fdf1d06f-da2e-4068-b277-02fbf7c129c7",
+      "name": "Tally Trigger",
+      "webhookId": "7af703fc-341e-4339-b80a-2af6e9e0d469",
+      "credentials": {
+        "tallyApi": {
+          "id": "0OlBfKIHnkDIqbHc",
+          "name": "Lead Intake and Appointment Setting"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8ac28204-0223-488b-be4e-aac7ebe4c52c",
+              "name": "fullName",
+              "value": "={{ $json.question_9RNo11.value }}",
+              "type": "string"
+            },
+            {
+              "id": "bcb271bc-e05c-4c34-afe5-ca60a6ac8810",
+              "name": "email",
+              "value": "={{ $json.question_e05YAE.value }}",
+              "type": "string"
+            },
+            {
+              "id": "b70b653d-aaab-469a-a55a-ffd0f412afef",
+              "name": "phone",
+              "value": "={{ $json.question_WKJjoP.value }}",
+              "type": "string"
+            },
+            {
+              "id": "d446266e-7de3-4ea1-b565-1a3a98a1b286",
+              "name": "consultationType",
+              "value": "={{ $json.question_aAOaxE.value }}",
+              "type": "string"
+            },
+            {
+              "id": "640204cd-5d4e-4a65-9018-588b70f5b88b",
+              "name": "preferredDate",
+              "value": "={{ $json.question_6WDpkO.value }}",
+              "type": "string"
+            },
+            {
+              "id": "d80c1d5d-3a63-4559-ad9b-37cec8b428be",
+              "name": "propertyInterest",
+              "value": "={{ $json.question_7aXpD9.value }}",
+              "type": "string"
+            },
+            {
+              "id": "b3140fd9-f68e-402c-b697-e2af9a60f028",
+              "name": "propertyLocation",
+              "value": "={{ $json.question_bYZ6k2.value }}",
+              "type": "string"
+            },
+            {
+              "id": "4ad7c5bd-fba4-47a2-a767-c6212f373337",
+              "name": "additionalDetails",
+              "value": "={{ $json.question_A4rjJW.value }}",
+              "type": "string"
+            },
+            {
+              "id": "22e963f8-7eb4-44c5-8892-4c4f4e27ffd3",
+              "name": "formName",
+              "value": "={{ $json.formName }}",
+              "type": "string"
+            },
+            {
+              "id": "23f7f5e2-ed48-44c4-bd11-79b19da0cf3d",
+              "name": "submittedAt",
+              "value": "={{ DateTime.fromISO($json.createdAt).setZone('Asia/Kolkata').toFormat('dd:LL:yyyy HH:mm') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        240,
+        -304
+      ],
+      "id": "63e156ef-cfa6-4bb1-ad1b-16cd8b9f7c28",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "authentication": "appToken",
+        "operation": "search",
+        "limit": 1,
+        "filterGroupsUi": {
+          "filterGroupsValues": [
+            {
+              "filtersUi": {
+                "filterValues": [
+                  {
+                    "propertyName": "email|string",
+                    "value": "={{ $json.email }}"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2.3,
+      "position": [
+        464,
+        -304
+      ],
+      "id": "ae018294-3aaf-4041-bb59-c9949f68668b",
+      "name": "Search contacts",
+      "alwaysOutputData": true,
+      "credentials": {
+        "hubspotAppToken": {
+          "id": "lYVvlahR8cGaTbWQ",
+          "name": "HubSpot Service Key account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "de8d64f9-f70b-4df7-a624-7ab0ddbe9868",
+              "leftValue": "={{ $json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        688,
+        -304
+      ],
+      "id": "8aabee02-eb5e-4354-839d-a6a6ca8953e2",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "authentication": "appToken",
+        "email": "={{ $('Edit Fields').item.json.email }}",
+        "additionalFields": {
+          "customPropertiesUi": {
+            "customPropertiesValues": [
+              {
+                "property": "consultation_type",
+                "value": "={{ $('Edit Fields').item.json.consultationType }}"
+              },
+              {
+                "property": "preferred_appointment_date",
+                "value": "={{ DateTime.fromISO($('Edit Fields').item.json.preferredDate, { zone: 'UTC' }).startOf('day').toMillis() }}"
+              },
+              {
+                "property": "property_interest",
+                "value": "={{ $('Edit Fields').item.json.propertyInterest }}"
+              },
+              {
+                "property": "property_location",
+                "value": "={{ $('Edit Fields').item.json.propertyLocation }}"
+              },
+              {
+                "property": "additional_details",
+                "value": "={{ $('Edit Fields').item.json.additionalDetails ?? '' }}"
+              }
+            ]
+          },
+          "firstName": "={{ $('Edit Fields').item.json.fullName.split(' ')[0] }}",
+          "lastName": "={{ $('Edit Fields').item.json.fullName.split(' ').slice(1).join(' ') }}",
+          "phoneNumber": "={{ $('Edit Fields').item.json.phone }}"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2.3,
+      "position": [
+        912,
+        -400
+      ],
+      "id": "7a8df9bf-fdca-4abf-b21d-5b46387aef1c",
+      "name": "If the lead is true",
+      "credentials": {
+        "hubspotAppToken": {
+          "id": "lYVvlahR8cGaTbWQ",
+          "name": "HubSpot Service Key account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "appToken",
+        "email": "={{ $('Edit Fields').item.json.email }}",
+        "additionalFields": {
+          "customPropertiesUi": {
+            "customPropertiesValues": [
+              {
+                "property": "consultation_type",
+                "value": "={{ $('Edit Fields').item.json.consultationType }}"
+              },
+              {
+                "property": "preferred_appointment_date",
+                "value": "={{ DateTime.fromISO($('Edit Fields').item.json.preferredDate, { zone: 'UTC' }).startOf('day').toMillis() }}"
+              },
+              {
+                "property": "property_interest",
+                "value": "={{ $('Edit Fields').item.json.propertyInterest }}"
+              },
+              {
+                "property": "additional_details",
+                "value": "={{ $('Edit Fields').item.json.additionalDetails ?? '' }}"
+              },
+              {
+                "property": "property_location",
+                "value": "={{ $('Edit Fields').item.json.propertyLocation }}"
+              }
+            ]
+          },
+          "firstName": "={{ $('Edit Fields').item.json.fullName.split(' ')[0] }}",
+          "lastName": "={{ $('Edit Fields').item.json.fullName.split(' ').slice(1).join(' ') }}",
+          "phoneNumber": "={{ $('Edit Fields').item.json.phone }}"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2.3,
+      "position": [
+        912,
+        -208
+      ],
+      "id": "ba64da89-9f7f-47e8-a31b-f2a66970f693",
+      "name": "If the lead is not there add the lead",
+      "credentials": {
+        "hubspotAppToken": {
+          "id": "lYVvlahR8cGaTbWQ",
+          "name": "HubSpot Service Key account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "events": [
+          "BOOKING_CREATED"
+        ],
+        "options": {}
+      },
+      "type": "n8n-nodes-base.calTrigger",
+      "typeVersion": 3,
+      "position": [
+        32,
+        96
+      ],
+      "id": "3592f554-5463-44cf-be1d-99943fb91941",
+      "name": "Cal.com Trigger",
+      "webhookId": "00ddbe35-0743-4d4c-bb45-6e5c391232fb",
+      "credentials": {
+        "calApi": {
+          "id": "1AOIqFF9bhuHFkbi",
+          "name": "booking calendar"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Edit Fields').item.json.email }}",
+        "subject": "Your Real Estate Consultation – Book Your Meeting",
+        "emailType": "text",
+        "message": "=Hi {{ $('Edit Fields').item.json.name }},\n\nThank you for your interest in our real estate services!\n\nWe have successfully received your enquiry.\n\nTo discuss your property requirements and explore the best opportunities, please schedule your consultation using the link below:\n\nBook Your Consultation:\nhttps://cal.com/vishnu-s-r-gigy6t/real-estate-consultation\n\nChoose a convenient date and time. You will automatically receive a calendar invitation once your booking is confirmed.\n\nLooking forward to speaking with you!\n\nBest regards,\nReal Estate Consultation Team",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1200,
+        -320
+      ],
+      "id": "5e0b55d1-d935-444a-86f9-d3fca0ab935e",
+      "name": "Send a message",
+      "webhookId": "bb6f92f8-1edc-4ff2-bc51-eef6af0ed57f",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "VpYLFd187aY280Gm",
+          "name": "Send email"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "appToken",
+        "email": "={{ $json.properties.email }}",
+        "additionalFields": {
+          "customPropertiesUi": {
+            "customPropertiesValues": [
+              {
+                "property": "meeting_link",
+                "value": "={{ $('fields').item.json.meeting_link }}"
+              },
+              {
+                "property": "booking_date",
+                "value": "={{ new Date($('fields').item.json.booking_date).setUTCHours(0,0,0,0) }}"
+              }
+            ]
+          },
+          "phoneNumber": "={{ $('fields').item.json.phone }}"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2.3,
+      "position": [
+        704,
+        96
+      ],
+      "id": "1a5a69a0-322f-46a0-9358-70dd4f8612d5",
+      "name": "Create or update a contact",
+      "credentials": {
+        "hubspotAppToken": {
+          "id": "lYVvlahR8cGaTbWQ",
+          "name": "HubSpot Service Key account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0db6184a-8a66-4da7-af45-7126f36d2c91",
+              "name": "name",
+              "value": "={{$json.responses.name.value}}",
+              "type": "string"
+            },
+            {
+              "id": "208c6622-2456-42e0-9ed7-ce19d1478fdf",
+              "name": "email",
+              "value": "={{$json.responses.email.value}}",
+              "type": "string"
+            },
+            {
+              "id": "ccf44198-8092-411f-8fbc-53ab28b75bb6",
+              "name": "phone",
+              "value": "={{$json.attendees[0].phoneNumber}}",
+              "type": "string"
+            },
+            {
+              "id": "e55dc51e-4521-4cb7-9c23-22c026ab4aef",
+              "name": "property_location",
+              "value": "={{$json.responses.title.value}}",
+              "type": "string"
+            },
+            {
+              "id": "d5dde5b7-9586-4901-9afe-1964da6ae6b9",
+              "name": "property_interest",
+              "value": "={{$json.userFieldsResponses.property_interest.value}}",
+              "type": "string"
+            },
+            {
+              "id": "8f85f15b-ad23-4ada-8001-7342aecd942a",
+              "name": "booking_date",
+              "value": "={{$json.startTime}}",
+              "type": "string"
+            },
+            {
+              "id": "92f0c4ca-dab6-4ce9-b54b-bc41db26f598",
+              "name": "meeting_link",
+              "value": "={{$json.videoCallData.url}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        256,
+        96
+      ],
+      "id": "5b6090f1-ed11-4e07-8d19-f4c239857de5",
+      "name": "fields"
+    },
+    {
+      "parameters": {
+        "authentication": "appToken",
+        "operation": "search",
+        "filterGroupsUi": {
+          "filterGroupsValues": [
+            {
+              "filtersUi": {
+                "filterValues": [
+                  {
+                    "propertyName": "email|string",
+                    "value": "={{ $('fields').item.json.email }}"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2.3,
+      "position": [
+        480,
+        96
+      ],
+      "id": "782f4dc5-eb7b-4689-a19d-c9d078fd37f3",
+      "name": "contacts",
+      "alwaysOutputData": false,
+      "credentials": {
+        "hubspotAppToken": {
+          "id": "lYVvlahR8cGaTbWQ",
+          "name": "HubSpot Service Key account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Tally Trigger": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Search contacts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search contacts": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "If the lead is true",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If the lead is not there add the lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cal.com Trigger": {
+      "main": [
+        [
+          {
+            "node": "fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If the lead is not there add the lead": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If the lead is true": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "fields": {
+      "main": [
+        [
+          {
+            "node": "contacts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "contacts": {
+      "main": [
+        [
+          {
+            "node": "Create or update a contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "fde3f6e6-5bf6-4bef-b081-e3defe448c1e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "41421a28efbdaeff589802e80ac49bbf5f8ff92499760e63e3617230ef3bad2f"
+  },
+  "nodeGroups": [],
+  "id": "78bPEHd6b6fncEcM",
+  "tags": []
+}
