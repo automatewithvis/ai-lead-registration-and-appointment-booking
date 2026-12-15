@@ -76,3 +76,163 @@ flowchart TD
 
     I --> O[Google Calendar]
     O --> P[Calendar Event and Invitation]
+
+🚀 Features
+📝 1. Automated Lead Collection
+The system uses a Tally form to collect information from potential real estate clients.
+
+When someone submits the form, the information is automatically sent to n8n.
+
+The submitted information is used to create or update the contact record in HubSpot CRM.
+🔍 2. HubSpot CRM Integration
+The workflow searches HubSpot CRM using the lead's email address to determine whether a contact already exists.
+
+It automatically:
+- Searches for existing contacts.
+- Creates new contacts when necessary.
+- Updates existing contact records.
+- Stores lead information in one CRM platform.
+This helps prevent unnecessary duplicate contact creation.
+📧 3. Automated Booking Invitation
+After the lead information is saved in HubSpot, Gmail automatically sends an email to the client.
+
+The email contains a Cal.com consultation booking link.
+
+The client can open the link, view available time slots, and select a suitable appointment time.
+📅 4. Appointment Scheduling with Cal.com
+Cal.com handles the consultation booking process.
+
+Clients can:
+- Open the booking page.
+- Select an available date.
+- Choose an available time slot.
+- Enter their contact information.
+- Confirm their consultation.
+Once the appointment is confirmed, Cal.com generates a booking event.
+🔄 5. Automatic HubSpot Booking Update
+The second n8n workflow is triggered when Cal.com creates a new booking.
+
+The workflow:
+1. Receives the booking information.
+2. Extracts the attendee's email address.
+3. Searches for the corresponding HubSpot contact.
+4. Creates or updates the contact record.
+5. Saves the appointment information.
+The HubSpot contact can store details such as:
+- Appointment date
+- Attendee phone number
+- Meeting link
+This keeps the lead's consultation information associated with their CRM record.
+📆 6. Google Calendar Integration
+Cal.com is connected to Google Calendar.
+
+When a client successfully books a consultation:
+- A calendar event is created.
+- The appointment is synchronized with Google Calendar.
+- The meeting invitation is sent to the relevant participants.
+This makes it easier to manage scheduled consultations.
+🔄 Workflow Details
+Workflow 1: Lead Capture & Booking Invitation
+Purpose: Automatically capture real estate leads and send consultation booking invitations.
+
+Workflow sequence:
+Tally Trigger
+     |
+     v
+Edit Fields
+     |
+     v
+Search HubSpot Contact
+     |
+     v
+Create or Update Contact
+     |
+     v
+Gmail
+     |
+     v
+Send Cal.com Booking Link
+
+
+Process:
+1. The client submits a Tally form.
+2. n8n receives the form submission.
+3. Edit Fields organizes the submitted information.
+4. HubSpot searches for an existing contact.
+5. The contact is created or updated.
+6. Gmail sends the Cal.com booking link to the client.
+Workflow 2: Appointment Booking & CRM Update
+Purpose: Automatically synchronize confirmed consultation details with HubSpot CRM.
+
+Workflow sequence:
+Cal.com Booking Created Trigger
+          |
+          v
+      Edit Fields
+          |
+          v
+Search HubSpot Contact by Email
+          |
+          v
+  Create or Update Contact
+          |
+          v
+Save Appointment Details
+          |
+          v
+     HubSpot CRM
+
+
+Process:
+1. The client books a consultation through Cal.com.
+2. Cal.com triggers the n8n workflow.
+3. The booking information is extracted.
+4. HubSpot searches for the contact using the attendee's email.
+5. The existing contact is updated with appointment details.
+6. Cal.com synchronizes the event with Google Calendar.
+🛠️ Tech Stack
+Technology	Purpose
+n8n	Workflow automation
+Tally.so	Real estate lead collection
+HubSpot CRM	Contact and lead management
+Gmail	Automated booking invitation emails
+Cal.com	Appointment scheduling
+Google Calendar	Calendar event synchronization
+JavaScript	Data formatting and expressions
+📸 Project Screenshots
+The following screenshots demonstrate the automation workflows and CRM integration.
+1. Complete n8n Automation Workflows
+2. HubSpot CRM Contact with Appointment Details
+⚙️ Setup Instructions
+1. Import the exported n8n workflow JSON files into your n8n instance.
+2. Connect your Tally account and configure the form submission trigger.
+3. Connect HubSpot CRM and configure the contact search and create/update operations.
+4. Connect Gmail and configure the booking invitation email.
+5. Configure your Cal.com event type and booking URL.
+6. Connect Cal.com to Google Calendar.
+7. Configure the Cal.com booking-created trigger in the second workflow.
+8. Test the automation by submitting a sample Tally form.
+9. Open the booking link and schedule a test consultation.
+10. Verify that the appointment details appear in HubSpot and Google Calendar.
+🔐 Security
+- Store API credentials securely using n8n credentials.
+- Never upload API keys, passwords, or access tokens to GitHub.
+- Avoid committing real customer information or private booking details.
+- Use test data when demonstrating the automation publicly.
+📌 Project Status
+ Completed Features:
+- Automated lead capture through Tally.
+- HubSpot contact creation and updating.
+- Automated Gmail booking invitations.
+- Cal.com appointment scheduling.
+- Automatic booking event detection.
+- HubSpot appointment detail updates.
+- Google Calendar synchronization.
+Potential Future Improvements:
+- Automated appointment reminders.
+- Appointment cancellation synchronization.
+- Appointment rescheduling synchronization.
+- Automated post-consultation follow-ups.
+- Additional lead management and reporting features.
+👨‍💻 Author
+Developed as a real estate lead management and appointment booking automation project using n8n and integrated cloud services.
