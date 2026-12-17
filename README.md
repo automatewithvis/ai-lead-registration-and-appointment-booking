@@ -2,7 +2,7 @@
 
 An automated HVAC lead management and appointment booking system built with **n8n, Tally.so, HubSpot CRM, Gmail, Cal.com, and Google Calendar**.
 
-The system automatically captures hvac leads, stores their information in HubSpot, sends consultation booking invitations, and updates CRM records when appointments are booked.
+The system automatically captures HVAC leads, stores their information in HubSpot, sends consultation booking invitations, and updates CRM records when appointments are booked.
 
 ![Workflow Screenshot](screen.jpg)
 
@@ -35,7 +35,7 @@ The system automatically captures hvac leads, stores their information in HubSpo
 
 ## ✨ Overview
 
-This project is an **automated hvac lead management and appointment booking system** built with n8n.
+This project is an **automated HVAC lead management and appointment booking system** built with n8n.
 
 It automates the process of collecting property inquiries, managing potential clients in HubSpot CRM, and scheduling consultations through Cal.com.
 
@@ -51,7 +51,7 @@ When a client books a consultation through Cal.com, the system receives the book
 
 ## 🎯 What It Can Do
 
-- 📝 Collect hvac inquiries through Tally forms
+- 📝 Collect HVAC inquiries through Tally forms
 - 📥 Automatically receive form submissions using n8n
 - 🔍 Search for existing contacts in HubSpot CRM
 - 👤 Create or update contact records automatically
@@ -95,7 +95,7 @@ flowchart TD
 ## 🚀 Features
 
 ### 📝 1. Automated Lead Collection
-A Tally form collects information from potential hvac clients. When someone submits the form, the information is automatically sent to n8n and used to create or update the contact record in HubSpot CRM.
+A Tally form collects information from potential HVAC clients. When someone submits the form, the information is automatically sent to n8n and used to create or update the contact record in HubSpot CRM.
 
 ### 🔍 2. HubSpot CRM Integration
 The workflow searches HubSpot CRM using the lead's email address to determine whether a contact already exists. It automatically:
@@ -149,7 +149,7 @@ Cal.com is connected to Google Calendar. When a client successfully books a cons
 
 ### Workflow 1: Lead Capture & Booking Invitation
 
-**Purpose:** Automatically capture hvac leads and send consultation booking invitations.
+**Purpose:** Automatically capture HVAC leads and send consultation booking invitations.
 
 ```text
 Tally Trigger
@@ -218,7 +218,7 @@ Save Appointment Details
 | Technology | Purpose |
 |---|---|
 | n8n | Workflow automation |
-| Tally.so | hvac lead collection |
+| Tally.so | HVAC lead collection |
 | HubSpot CRM | Contact and lead management |
 | Gmail | Automated booking invitation emails |
 | Cal.com | Appointment scheduling |
@@ -289,4 +289,4 @@ The following screenshots demonstrate the automation workflows and CRM integrati
 
 ## 👨‍💻 Author
 
-Developed as a hvac lead management and appointment booking automation project using n8n and integrated cloud services.
+Developed as a HVAC lead management and appointment booking automation project using n8n and integrated cloud services.
